@@ -21,9 +21,9 @@ FAVICON_V = "zrachok"  # cache-busting для иконок вкладки: ме�
 REPO = "Nyrokume/yasnost-docs"
 
 NAV = [
-    ("Описание", ["index", "roles"]),
+    ("Описание", ["index", "simple-mode", "roles"]),
     ("Возможности", ["functions"]),
-    ("Работа системы", ["how", "examples", "architecture", "console", "data-pipeline"]),
+    ("Работа системы", ["how", "foundation", "api", "examples", "architecture", "console", "data-pipeline"]),
     ("Эксплуатация", ["release", "spec", "deploy", "install", "installer", "platforms", "privacy"]),
     ("Справка", ["faq", "sources"]),
 ]

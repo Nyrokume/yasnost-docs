@@ -11,7 +11,6 @@
 - `templates/` — шаблон страницы, 404 и страница ошибки.
 - `assets/` — стили, скрипты (тема, поиск, A/B-модуль, Mermaid).
 - Сборка и публикация на GitHub Pages — GitHub Actions (`.github/workflows/pages.yml`) при пуше в `main`.
-- Тексты сверены по `COPY-FRIRZ.md` (голос, глоссарий, аудит подписей).
 
 ## Локально
 
