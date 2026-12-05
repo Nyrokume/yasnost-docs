@@ -46,7 +46,7 @@ addEventListener('DOMContentLoaded',hide,{once:true});setTimeout(hide,2500)})();
 <header class="top">
   <div class="top-l">
     <button class="icon-btn menu-btn" type="button" aria-label="Открыть меню" data-tip="Открыть меню" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="26" height="26"><span class="brand-n">Ясность</span><span class="brand-s">DOCS</span></a>
+    <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="26" height="26"><span class="brand-n">Ясность</span></a>
   </div>
   <button class="search-btn" type="button" data-search-open aria-label="Поиск по документации"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-ph">Поиск</span><kbd class="kbd-k">Ctrl K</kbd></button>
   <div class="top-r">
@@ -81,41 +81,18 @@ addEventListener('DOMContentLoaded',hide,{once:true});setTimeout(hide,2500)})();
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="26" height="26"><span class="brand-n">Ясность</span><span class="brand-s brand-s-foot">DOCS</span></a>
-      <p class="foot-note">Открытый мониторинг рабочих ПК — краткое описание ПО для заказчика.</p>
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="26" height="26"><span class="brand-n">Ясность</span></a>
+      <p class="foot-note">Документация системы открытого учёта рабочего времени.</p>
       <a class="foot-about" href="https://nyrokume.github.io/yasnost-landing/">О продукте<span class="foot-about-a">→</span></a>
     </div>
-    <nav class="foot-cols" aria-label="Разделы документации">
-      <div class="foot-col">
-        <p class="foot-ct">Описание</p>
-        <a href="./">Обзор</a>
-        <a href="roles.html">Роли и доступ</a>
-        <a href="functions.html">Функции</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-ct">Как устроено</p>
-        <a href="how.html">Как это работает</a>
-        <a href="examples.html">Примеры</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-ct">Эксплуатация</p>
-        <a href="spec.html">Требования и стек</a>
-        <a href="deploy.html">Развёртывание</a>
-        <a href="privacy.html">Приватность и аудит</a>
-      </div>
-      <div class="foot-col">
-        <p class="foot-ct">Справка</p>
-        <a href="faq.html">Вопросы заказчика</a>
-        <a href="sources.html">Источники</a>
-      </div>
-    </nav>
+    <nav class="foot-cols" aria-label="Разделы документации">{{footer_cols}}</nav>
   </div>
-  <p class="foot-bottom">© 2026 Nyrokume Studio · Документ v1.0 · 26 ноября 2026</p>
+  <p class="foot-bottom">© 2026 Nyrokume Studio</p>
 </footer>
 <dialog class="search" aria-label="Поиск по документации">
   <form method="dialog" class="search-f" role="search">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <input type="search" placeholder="Например: DXGI, реестр, 152-ФЗ" aria-label="Поиск по документации" autocomplete="off" spellcheck="false">
+    <input type="search" placeholder="Например: пауза, снимки, 152-ФЗ" aria-label="Поиск по документации" autocomplete="off" spellcheck="false">
     <button type="submit" class="search-x" aria-label="Закрыть поиск">Esc</button>
   </form>
   <ul class="search-r" role="listbox" aria-label="Результаты"></ul>

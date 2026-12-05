@@ -21,19 +21,44 @@ FAVICON_V = "zrachok"  # cache-busting для иконок вкладки: ме�
 REPO = "Nyrokume/yasnost-docs"
 
 NAV = [
-    ("Описание", ["index", "simple-mode", "roles"]),
-    ("Возможности", ["functions"]),
-    ("Работа системы", ["how", "foundation", "api", "examples", "architecture", "console", "data-pipeline"]),
-    ("Эксплуатация", ["release", "spec", "deploy", "install", "installer", "platforms", "privacy"]),
-    ("Справка", ["faq", "sources"]),
+    ("Обзор", ["index", "can"]),
+    ("Установка", ["install", "install-client", "update", "requirements"]),
+    ("Работа в консоли", ["console", "roles", "role-owner", "role-manager", "role-security", "role-employee", "policies"]),
+    ("Клиент на компьютере", ["client"]),
+    ("Приватность и закон", ["privacy", "law"]),
+    ("Безопасность", ["security"]),
+    ("Устройство системы", ["architecture", "data-flow", "versions"]),
+    ("API", ["api"]),
+    ("Версии и изменения", ["release", "roadmap"]),
+    ("Вопросы", ["faq"]),
 ]
 
+# Старые адреса страниц → новые: внешние ссылки не должны ломаться
+REDIRECTS = {
+    "functions": "can", "simple-mode": "can",
+    "how": "architecture", "foundation": "architecture",
+    "data-pipeline": "data-flow",
+    "examples": "policies",
+    "spec": "requirements", "platforms": "requirements",
+    "deploy": "install", "installer": "install",
+    "sources": "law",
+}
+
+def _ico(inner):
+    return ('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>')
+
 GROUP_ICONS = {
-    'Описание': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g></svg>',
-    'Функции': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></svg>',
-    'Как это работает': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g></svg>',
-    'Эксплуатация': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></g></svg>',
-    'Справка': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g></svg>',
+    "Обзор": _ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'),
+    "Установка": _ico('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
+    "Работа в консоли": _ico('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    "Клиент на компьютере": _ico('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>'),
+    "Приватность и закон": _ico('<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+    "Безопасность": _ico('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+    "Устройство системы": _ico('<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>'),
+    "API": _ico('<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/>'),
+    "Версии и изменения": _ico('<circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>'),
+    "Вопросы": _ico('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'),
 }
 
 def parse(path):
@@ -75,6 +100,63 @@ def strip_tags(s):
 
 def href_of(s):
     return "./" if s == "index" else f"{s}.html"
+
+def footer_cols(pages):
+    cols = []
+    for g, slugs in NAV:
+        links = "".join(f'<a href="{href_of(s)}">{pages[s]["meta"].get("nav", pages[s]["meta"]["title"])}</a>' for s in slugs)
+        cols.append(f'<div class="foot-col"><p class="foot-ct">{g}</p>{links}</div>')
+    return "".join(cols)
+
+REDIRECT_TPL = """<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Страница переехала · Ясность</title>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={to}">
+<link rel="canonical" href="https://nyrokume.github.io/yasnost-docs/{to}">
+<script>location.replace("{to}"+location.hash)</script></head>
+<body><p>Страница переехала: <a href="{to}">{to}</a>.</p></body></html>
+"""
+
+def check_site(order):
+    """Сборка падает, если в готовом сайте есть битая ссылка, картинка или якорь."""
+    from html.parser import HTMLParser
+    class P(HTMLParser):
+        def __init__(s):
+            super().__init__(); s.ids, s.refs = set(), []
+        def handle_starttag(s, tag, attrs):
+            a = dict(attrs)
+            if a.get("id"): s.ids.add(a["id"])
+            for k in ("href", "src", "srcset"):
+                if a.get(k) and tag != "link" or (tag == "link" and k == "href" and a.get("rel") in ("stylesheet", "preload")):
+                    s.refs.append(a[k])
+    parsed = {}
+    for f in OUT.glob("*.html"):
+        p = P(); p.feed(f.read_text(encoding="utf-8")); parsed[f.name] = p
+    bad = []
+    for name, p in parsed.items():
+        for ref in p.refs:
+            ref = ref.split(" ")[0]
+            if re.match(r"^(https?:|mailto:|tel:|data:|#?$|javascript:)", ref) or "{{" in ref:
+                continue
+            path, _, frag = ref.partition("#")
+            path = path or name
+            if path in ("./", ""):
+                path = "index.html"
+            tgt = OUT / path
+            if not tgt.exists():
+                bad.append(f"{name}: нет файла {ref}"); continue
+            if frag and path.endswith(".html"):
+                ids = parsed.get(path).ids if path in parsed else set()
+                if frag not in ids:
+                    bad.append(f"{name}: нет якоря {ref}")
+    for rec in json.loads((OUT / "assets" / "search.json").read_text(encoding="utf-8")):
+        path, _, frag = rec["u"].partition("#")
+        path = "index.html" if path in ("./", "") else path
+        if path not in parsed or (frag and frag not in parsed[path].ids):
+            bad.append(f"search.json: {rec['u']}")
+    if bad:
+        print("БИТЫЕ ССЫЛКИ:")
+        for x in sorted(set(bad)): print("  ", x)
+        raise SystemExit(1)
 
 def build():
     pages, order = {}, [s for _, slugs in NAV for s in slugs]
@@ -154,6 +236,7 @@ def build():
                     .replace("{{toc}}", toc)
                     .replace("{{pager}}", pager)
                     .replace("{{slug}}", slug)
+                    .replace("{{footer_cols}}", footer_cols(pages))
                     .replace("{{repo}}", REPO)
                     .replace("{{content}}", out))
         if slug == "index":
@@ -182,6 +265,13 @@ def build():
         (OUT / sp).write_text((ROOT / "templates" / sp).read_text(encoding="utf-8").replace("{{base}}", os.environ.get("YASNOST_BASE", "/")), encoding="utf-8")
     for page in OUT.glob("*.html"):
         page.write_text(page.read_text(encoding="utf-8").replace("{{favv}}", FAVICON_V), encoding="utf-8")
+    for old, new in REDIRECTS.items():
+        assert old not in order and new in order, (old, new)
+        (OUT / f"{old}.html").write_text(REDIRECT_TPL.format(to=href_of(new)), encoding="utf-8")
+    orphans = sorted(p.stem for p in SRC.glob("*.md") if p.stem not in order)
+    if orphans:
+        print("Страницы вне меню:", ", ".join(orphans)); raise SystemExit(1)
+    check_site(order)
     (OUT / ".nojekyll").write_text("")
     print(f"ok: {len(order)} pages, {len(index)} search records")
 
