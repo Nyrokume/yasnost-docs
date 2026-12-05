@@ -137,6 +137,11 @@ def check_site(order):
             ref = ref.split(" ")[0]
             if re.match(r"^(https?:|mailto:|tel:|data:|#?$|javascript:)", ref) or "{{" in ref:
                 continue
+            base = os.environ.get("YASNOST_BASE", "/")
+            if ref.startswith(base):
+                ref = ref[len(base):] or "./"
+            elif ref.startswith("/"):
+                bad.append(f"{name}: ссылка вне сайта {ref}"); continue
             path, _, frag = ref.partition("#")
             path = path or name
             if path in ("./", ""):
