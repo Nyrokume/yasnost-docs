@@ -22,7 +22,7 @@ REPO = "Nyrokume/yasnost-docs"
 
 NAV = [
     ("Обзор", ["index", "can"]),
-    ("Установка", ["install", "install-client", "update", "requirements"]),
+    ("Установка", ["install", "https", "install-client", "update", "requirements"]),
     ("Работа в консоли", ["console", "roles", "role-owner", "role-manager", "role-security", "role-employee", "policies"]),
     ("Клиент на компьютере", ["client"]),
     ("Приватность и закон", ["privacy", "law"]),
@@ -80,7 +80,7 @@ def stash_blocks(body, store):
         lang, title, code = m.group(1) or "text", m.group(2).strip(), m.group(3)
         key = f"XBLOCKX{len(store)}X"
         if lang == "mermaid":
-            store[key] = (f'<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid" data-src="{html.escape(code, quote=True)}">'
+            store[key] = (f'<figure class="diagram"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Диаграмма: {html.escape(title or 'схема', quote=True)}"><pre class="mermaid" data-src="{html.escape(code, quote=True)}">'
                           f'{html.escape(code)}</pre></div>' + (f'<figcaption>{html.escape(title)}</figcaption>' if title else "") + "</figure>")
         else:
             try:
@@ -91,7 +91,7 @@ def stash_blocks(body, store):
             label = title or LABELS.get(lang, lang)
             head = (f'<div class="code-h"><span>{html.escape(label)}</span>'
                     f'<button class="copy" type="button" aria-label="Скопировать код" data-tip="Скопировать код"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><svg class="i-ok" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>')
-            store[key] = f'<div class="code">{head}<pre><code class="language-{lang}">{hl}</code></pre></div>'
+            store[key] = f'<div class="code">{head}<pre tabindex="0" role="region" aria-label="Код: {html.escape(label or lang, quote=True)}"><code class="language-{lang}">{hl}</code></pre></div>'
         return f"\n\n{key}\n\n"
     return FENCE.sub(repl, body)
 
@@ -186,7 +186,15 @@ def build():
         out = md.convert(body)
         for k, v in store.items():
             out = out.replace(f"<p>{k}</p>", v).replace(k, v)
-        out = re.sub(r"<table>(.*?)</table>", lambda m: ('<div class="table wide">' if m.group(1).split("</tr>")[0].count("<th") > 6 else '<div class="table">') + "<table>" + m.group(1) + "</table></div>", out, flags=re.S)
+        out = re.sub(r"<table>(.*?)</table>", lambda m: ('<div class="table wide" tabindex="0" role="region" aria-label="Таблица">' if m.group(1).split("</tr>")[0].count("<th") > 6 else '<div class="table" tabindex="0" role="region" aria-label="Таблица">') + "<table>" + m.group(1) + "</table></div>", out, flags=re.S)
+        # подписи прокручиваемых областей уникальны на странице: «Таблица 1», «Таблица 2»
+        labels = re.findall(r'role="region" aria-label="([^"]+)"', out)
+        seen = {}
+        def uniq(m):
+            n = labels.count(m.group(1))
+            seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+            return m.group(0) if n < 2 else f'role="region" aria-label="{m.group(1)} {seen[m.group(1)]}"'
+        out = re.sub(r'role="region" aria-label="([^"]+)"', uniq, out)
         out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
 
         toc_items = []
@@ -230,7 +238,7 @@ def build():
         next_s = order[i+1] if i < len(order)-1 else None
         pager = f'<nav class="pager" aria-label="Соседние страницы">{link(prev_s,"prev","Назад")}{link(next_s or "index","next","Дальше", None if next_s else "Вернуться к началу документации")}</nav>'
 
-        html_out = (tpl.replace("{{title}} · Ясность", html.escape(meta["title"])) if slug == "index" else tpl)
+        html_out = (tpl.replace("{{title}} · Ясность", html.escape(meta.get("seo_title", meta["title"]))) if slug == "index" else tpl)
         html_out = (html_out.replace("{{title}}", html.escape(meta["title"]))
                     .replace("{{description}}", html.escape(meta.get("description", "")))
                     .replace("{{crumbs}}", crumbs)
