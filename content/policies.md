@@ -8,10 +8,12 @@ description: Что собирает клиент, когда и как долг
 
 <figure class="shot">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/console-policies-dark.webp" type="image/webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/console-policies-dark.png">
-  <img src="assets/img/console-policies-light.png" alt="Консоль «Ясность», «Настройки учёта»: профиль отдела, сбор данных и время учёта" width="1280" height="736" loading="lazy">
+  <source srcset="assets/img/console-policies-light.webp" type="image/webp">
+  <img src="assets/img/console-policies-light.png" alt="Консоль «Ясность», «Настройки учёта»: профиль «По умолчанию», разделы настроек и сбор данных, кнопка «Настроить»" width="1440" height="900" loading="lazy">
 </picture>
-<figcaption>Настройки учёта: профили слева, значения и кнопка «Настроить» справа.</figcaption>
+<figcaption>Настройки учёта: профили слева, разделы настроек и значения справа.</figcaption>
 </figure>
 
 ## Что можно настроить

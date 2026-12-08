@@ -33,11 +33,11 @@ curl -b jar http://сервер:8080/api/version
 | Компьютеры | `GET /api/devices`, `PATCH /api/devices/{id}`, `POST /api/devices/{id}/revoke`, `/jobs`, `/update` | `agents.manage` |
 | Настройки учёта | `/api/policies`, черновики, `publish`, `rollback`, `GET /api/policy-file` | `policies.*` |
 | Правила разбора | `/api/rules`, `/api/rules/overrides`, `POST /api/rules/preview` | `rules.manage` |
-| Ознакомления и запросы | `/api/acknowledgements`, `/api/subject-requests` | `acks.manage`, `requests.manage` |
+| Запросы | `/api/acknowledgements`, `/api/subject-requests` | `acks.manage`, `requests.manage` |
 | Журнал | `GET /api/audit`, `GET /api/audit/verify` | `audit.view` |
-| Подключения и хранение | `/api/integrations` (ad, siem, mail, webhook, sso), `/api/settings/retention` | `integrations.manage`, `retention.manage` |
+| Интеграции | `/api/integrations` (ad, siem, mail, webhook, sso), `/api/settings/retention` | `integrations.manage`, `retention.manage` |
 | Установка | `GET /api/install/preflight`, `POST /api/install/client`, `GET /api/downloads` | `install.manage` |
-| Оформление | `/api/branding`, `PUT /api/auth/prefs` | `org.manage` |
+| Бренд | `/api/branding`, `PUT /api/auth/prefs` | `org.manage` |
 
 В названиях маршрутов осталось слово «cameras»: раздел «Экраны» раньше назывался «Камеры». Звук и видео с камеры система не собирает.
 
