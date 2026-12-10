@@ -27,7 +27,7 @@ curl -b jar http://сервер:8080/api/version
 | Вход | `POST /api/auth/login`, `/logout`, `GET /api/auth/me`, `POST /api/auth/password`, `/totp/setup`, `/totp/enable`, `/totp/disable` | по ситуации |
 | Первый запуск | `GET /api/setup/status`, `POST /api/setup/bootstrap`, `/api/license`, `POST /api/license/accept` | владелец |
 | Метрики и данные | `GET /api/overview`, `/api/employees/{id}/day`, `/api/timesheet`, `POST /api/timesheet/export` (xlsx или 1c), `POST /api/search` | `activity.view`, `timesheet.*`, `search.ocr` |
-| Снимки | `GET /api/cameras`, `/api/devices/{id}/archive`, `POST /api/snapshots/{id}/open`, `POST/DELETE /api/devices/{id}/live` | `snapshots.view` |
+| Снимки | `GET /api/cameras`, `/api/devices/{id}/archive`, `POST /api/snapshots/{id}/open`, `POST/DELETE /api/devices/{id}/live`, `POST /api/devices/{id}/live/next` (ждёт новый кадр до 25 с) | `snapshots.view` |
 | Мои данные | `GET /api/me`, `/api/me/day`, `/api/me/access-log`, `/api/me/requests` | `me.view` |
 | Отделы и люди | `/api/departments`, `/api/employees`, `/api/users`, `/api/departments/{id}/tokens` | `org.manage`, `users.manage` |
 | Компьютеры | `GET /api/devices`, `PATCH /api/devices/{id}`, `POST /api/devices/{id}/revoke`, `/jobs`, `/update` | `agents.manage` |
@@ -52,6 +52,7 @@ curl -b jar http://сервер:8080/api/version
 | `POST /agent/v1/events` | пакет событий: до 5000 штук и 4 МБ, время от 30 суток назад до 10 минут вперёд |
 | `POST /agent/v1/snapshots` | снимок экрана: PNG или JPEG до 8 МБ, метаданные в заголовках `X-Yasnost-*` |
 | `POST /agent/v1/heartbeat` | пульс: версия, очередь, пауза, применённая версия настроек; в ответе всё, что сервер хочет передать |
+| `POST /agent/v1/wait` | долгий запрос до 25 с: сервер отвечает сразу, как только для компьютера включили или выключили живой просмотр |
 | `GET /agent/v1/policy` | подписанные настройки |
 | `POST /agent/v1/inventory` | сведения о компьютере |
 | `POST /agent/v1/jobs/result` | результат удалённого действия |
