@@ -37,7 +37,7 @@ description: Как поставить клиент на компьютеры с
   <source srcset="assets/img/installer-client-progress-light.webp" type="image/webp">
   <img src="assets/img/installer-client-progress-light.png" alt="Установщик клиента «Ясность», шаг «Установка»: полоса хода и три этапа — права администратора, установка, запуск учёта" width="1600" height="1280" loading="lazy">
 </picture>
-<figcaption>Шаг «Установка»: ход по этапам.</figcaption>
+<figcaption>Шаг «Установка»: три этапа установки и общий прогресс.</figcaption>
 </figure>
 
 Под кнопкой «Скачать» консоль предупреждает:

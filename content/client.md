@@ -39,7 +39,7 @@ description: Что сотрудник видит на своём компьют
   <source srcset="assets/img/client-window-today-light.webp" type="image/webp">
   <img src="assets/img/client-window-today-light.png" alt="Окно «Ясность» на компьютере, вкладка «Сегодня»: активное время за день, доля рабочего времени, простой и перерыв, неделя и разбивка по четырём категориям" width="1040" height="1440" loading="lazy">
 </picture>
-<figcaption>Вкладка «Сегодня»: время дня и четыре категории.</figcaption>
+<figcaption>Вкладка «Сегодня»: активное время за день и четыре категории.</figcaption>
 </figure>
 
 <figure class="shot">
