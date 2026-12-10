@@ -18,7 +18,27 @@ description: Как поставить клиент на компьютеры с
 
 ## Windows
 
-**По одному.** Скачайте клиент из раздела «Установка» своей консоли: код отдела уже внутри. Установщик показывает лицензионное соглашение, сотрудник отмечает «Принимаю», дальше всё само.
+**По одному.** Скачайте клиент из раздела «Установка» своей консоли: код отдела уже внутри. Установщик проходит пять шагов: «Начало», «Соглашение», «Подключение», «Установка», «Готово». На «Начале» сотрудник видит, что будет записываться по настройкам отдела; на «Соглашении» отмечает «Принимаю», дальше всё само. Адрес сервера и сертификат уже внутри установщика, вводить ничего не нужно.
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-welcome-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-welcome-dark.png">
+  <source srcset="assets/img/installer-client-welcome-light.webp" type="image/webp">
+  <img src="assets/img/installer-client-welcome-light.png" alt="Установщик клиента «Ясность», шаг «Начало»: название организации и список того, что записывается" width="1600" height="1280" loading="lazy">
+</picture>
+<figcaption>Шаг «Начало»: что будет записываться на этом компьютере.</figcaption>
+</figure>
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-progress-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-progress-dark.png">
+  <source srcset="assets/img/installer-client-progress-light.webp" type="image/webp">
+  <img src="assets/img/installer-client-progress-light.png" alt="Установщик клиента «Ясность», шаг «Установка»: полоса хода и три этапа — права администратора, установка, запуск учёта" width="1600" height="1280" loading="lazy">
+</picture>
+<figcaption>Шаг «Установка»: ход по этапам.</figcaption>
+</figure>
 
 Под кнопкой «Скачать» консоль предупреждает:
 

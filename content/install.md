@@ -34,7 +34,44 @@ sudo ./yasnost-server-1.0.0-linux-amd64/install.sh
 
 ## Windows
 
-Запустите `yasnost-server-1.0.0-setup.exe` от имени администратора. Мастер показывает лицензионное соглашение и продолжает после отметки «Принимаю». Дальше он ставит библиотеку Visual C++ для встроенной PostgreSQL, раскладывает файлы, открывает порты в брандмауэре, запускает службу «Ясность — сервер» и при новой установке создаёт владельца.
+Запустите `yasnost-server-1.0.0-setup.exe` от имени администратора. Мастер проходит шесть шагов:
+
+1. **Начало.** Что будет поставлено: служба «Ясность — сервер», встроенная PostgreSQL 17 или своя (15 и новее), два порта в брандмауэре, папка данных. Здесь же лицензии компонентов.
+2. **Соглашение.** Дальше можно идти после отметки «Принимаю».
+3. **Параметры.** Адрес сервера в сети, порт панели (по умолчанию 8080), порт для компьютеров (8443), встроенная или своя PostgreSQL, название организации и папка программы.
+4. **Владелец.** Логин, имя и пароль владельца панели. Правила те же, что на Linux: логин из латиницы, цифр, точки, дефиса и подчёркивания, пароль не короче 12 символов.
+5. **Установка.** Мастер ставит библиотеку Visual C++ для встроенной PostgreSQL, раскладывает файлы, открывает порты в брандмауэре, запускает службу, создаёт владельца и ярлыки.
+6. **Готово.** Адрес панели, состояние службы и папки программы и данных.
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-params-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-params-dark.png">
+  <source srcset="assets/img/installer-server-params-light.webp" type="image/webp">
+  <img src="assets/img/installer-server-params-light.png" alt="Установщик сервера «Ясность», шаг «Параметры»: адрес сервера, порты панели и компьютеров, выбор встроенной или своей PostgreSQL, название организации, папка программы" width="1600" height="1280" loading="lazy">
+</picture>
+<figcaption>Шаг «Параметры»: адрес, порты и база данных.</figcaption>
+</figure>
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-owner-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-owner-dark.png">
+  <source srcset="assets/img/installer-server-owner-light.webp" type="image/webp">
+  <img src="assets/img/installer-server-owner-light.png" alt="Установщик сервера «Ясность», шаг «Владелец»: поля «Логин», «Имя», «Пароль» и «Пароль ещё раз»" width="1600" height="1280" loading="lazy">
+</picture>
+<figcaption>Шаг «Владелец»: логин и пароль для первого входа в панель.</figcaption>
+</figure>
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-done-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-done-dark.png">
+  <source srcset="assets/img/installer-server-done-light.webp" type="image/webp">
+  <img src="assets/img/installer-server-done-light.png" alt="Установщик сервера «Ясность», шаг «Готово»: заголовок «Сервер работает», адрес панели управления, состояние службы, владелец, папки программы и данных" width="1600" height="1280" loading="lazy">
+</picture>
+<figcaption>Шаг «Готово»: адрес панели и состояние службы.</figcaption>
+</figure>
 
 ## Порты и каталоги
 

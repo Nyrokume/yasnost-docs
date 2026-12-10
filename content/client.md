@@ -32,6 +32,26 @@ description: Что сотрудник видит на своём компьют
 | Компьютер | имя, система, пользователь, адрес сервера, версия клиента, время последней связи, действующие настройки |
 | Уведомления | последние уведомления и были ли они показаны |
 
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/client-window-today-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/client-window-today-dark.png">
+  <source srcset="assets/img/client-window-today-light.webp" type="image/webp">
+  <img src="assets/img/client-window-today-light.png" alt="Окно «Ясность» на компьютере, вкладка «Сегодня»: активное время за день, доля рабочего времени, простой и перерыв, неделя и разбивка по четырём категориям" width="1040" height="1440" loading="lazy">
+</picture>
+<figcaption>Вкладка «Сегодня»: время дня и четыре категории.</figcaption>
+</figure>
+
+<figure class="shot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/client-window-apps-dark.webp" type="image/webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/client-window-apps-dark.png">
+  <source srcset="assets/img/client-window-apps-light.webp" type="image/webp">
+  <img src="assets/img/client-window-apps-light.png" alt="Окно «Ясность» на компьютере, вкладка «Программы»: программы за сегодня и список запущенных" width="1040" height="1440" loading="lazy">
+</picture>
+<figcaption>Вкладка «Программы»: чем занято время и что запущено.</figcaption>
+</figure>
+
 Когда сервер предлагает новую версию клиента, в окне появляется строка «Доступна версия …» и кнопка «Обновить». Если версия ниже минимальной, строка говорит «Нужно обновить программу до …». Учёт при этом продолжается ([Версии и совместимость](versions.html)).
 
 ## «Что обо мне собирается»
