@@ -26,7 +26,7 @@ sudo ./yasnost-server-1.0.0-linux-amd64/install.sh
 
 Или пакетом: `sudo apt install ./yasnost-server_1.0.0_amd64.deb`.
 
-Установщик ставит службы systemd (запуск при загрузке, перезапуск при сбое), встроенную PostgreSQL 17, создаёт внутренний удостоверяющий центр и сертификаты, включает ротацию журналов и ежедневную резервную копию. В конце он спрашивает логин и пароль владельца и печатает адрес консоли.
+Установщик ставит службы systemd (запуск при загрузке, перезапуск при сбое), встроенную PostgreSQL 17, создаёт внутренний удостоверяющий центр и сертификаты, включает ротацию журналов и ежедневную резервную копию. В конце он спрашивает логин и пароль владельца и печатает адрес консоли. Логин может содержать только латиницу, цифры, точку, дефис и подчёркивание, от 2 до 64 символов. Пароль не короче 12 символов.
 
 Без терминала: `--owner-login ЛОГИН --owner-password-file ФАЙЛ --accept-license`. Свою PostgreSQL указывает `--db-url`; остальные параметры (адрес сервера, порты, организация, часовой пояс) показывает `./install.sh --help`.
 
@@ -49,7 +49,7 @@ sudo ./yasnost-server-1.0.0-linux-amd64/install.sh
 
 ## Управление и копии
 
-`sudo yasnostctl status | restart | logs -f | backup | restore ФАЙЛ | owner-create | setup-url | uninstall [--purge]`. Ежедневная копия делается сама и по умолчанию хранится 14 штук (`YASNOST_BACKUP_KEEP`). Вручную: `sudo yasnostctl backup`. Удаление без `--purge` оставляет данные.
+`sudo yasnostctl status | start | stop | restart | logs -f | backup | restore ФАЙЛ | owner-create | setup-url | version | uninstall [--purge]`. Владельца без терминала создаёт `owner-create --login ЛОГИН --password-file ФАЙЛ --accept-license`. Ежедневная копия делается сама и по умолчанию хранится 14 штук (`YASNOST_BACKUP_KEEP`). Вручную: `sudo yasnostctl backup`. Удаление без `--purge` оставляет данные.
 
 ## Первый вход
 
