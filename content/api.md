@@ -33,11 +33,14 @@ curl -b jar http://сервер:8080/api/version
 | Компьютеры | `GET /api/devices`, `PATCH /api/devices/{id}`, `POST /api/devices/{id}/revoke`, `/jobs`, `/update` | `agents.manage` |
 | Настройки учёта | `/api/policies`, черновики, `publish`, `rollback`, `GET /api/policy-file` | `policies.*` |
 | Правила разбора | `/api/rules`, `/api/rules/overrides`, `POST /api/rules/preview` | `rules.manage` |
+| Каталог программ | `GET /api/rules/catalog` (параметры `days` от 1 до 365, `category`, `q`), `POST /api/rules/catalog` (`exes` — от 1 до 500 имён файлов и `category`) | `rules.manage` |
 | Запросы | `/api/acknowledgements`, `/api/subject-requests` | `acks.manage`, `requests.manage` |
 | Журнал | `GET /api/audit`, `GET /api/audit/verify` | `audit.view` |
 | Интеграции | `/api/integrations` (ad, siem, mail, webhook, sso), `/api/settings/retention` | `integrations.manage`, `retention.manage` |
 | Установка | `GET /api/install/preflight`, `POST /api/install/client`, `GET /api/downloads` | `install.manage` |
 | Бренд | `/api/branding`, `PUT /api/auth/prefs` | `org.manage` |
+
+Каталог программ отвечает списком: по каждой программе `exe`, `path`, `signer`, `app`, `category`, `ruleId` (если есть правило), `computers`, `firstSeen` и `lastSeen`; сначала те, что стоят на большем числе компьютеров, затем по имени. `category` принимает `work`, `neutral`, `offtask` или `unlabeled`. `POST` возвращает обновлённые строки.
 
 В названиях маршрутов осталось слово «cameras»: раздел «Экраны» раньше назывался «Камеры». Звук и видео с камеры система не собирает.
 
@@ -51,7 +54,7 @@ curl -b jar http://сервер:8080/api/version
 | `POST /agent/v1/enroll` | регистрация по коду отдела |
 | `POST /agent/v1/events` | пакет событий: до 5 000 штук и 4 МБ, время от 30 суток назад до 10 минут вперёд |
 | `POST /agent/v1/snapshots` | снимок экрана: PNG или JPEG до 8 МБ, метаданные в заголовках `X-Yasnost-*` |
-| `POST /agent/v1/heartbeat` | пульс: версия, очередь, пауза, применённая версия настроек; в ответе всё, что сервер хочет передать |
+| `POST /agent/v1/heartbeat` | связь с сервером: версия, очередь, пауза, применённая версия настроек; в ответе всё, что сервер хочет передать |
 | `POST /agent/v1/wait` | долгий запрос до 25 с: сервер отвечает сразу, как только для компьютера включили или выключили живой просмотр |
 | `GET /agent/v1/policy` | подписанные настройки |
 | `POST /agent/v1/inventory` | сведения о компьютере |
