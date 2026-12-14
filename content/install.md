@@ -86,7 +86,7 @@ sudo ./yasnost-server-1.0.0-linux-amd64/install.sh
 
 ## Управление и копии
 
-`sudo yasnostctl status | start | stop | restart | logs -f | backup | restore ФАЙЛ | owner-create | setup-url | version | uninstall [--purge]`. Владельца без терминала создаёт `owner-create --login ЛОГИН --password-file ФАЙЛ --accept-license`. Ежедневная копия делается сама и по умолчанию хранится 14 штук (`YASNOST_BACKUP_KEEP`). Вручную: `sudo yasnostctl backup`. Удаление без `--purge` оставляет данные.
+`sudo yasnostctl status | start | stop | restart | logs -f | backup | restore ФАЙЛ | owner-create | setup-url | version | uninstall [--purge]`. Владельца без терминала создаёт `owner-create --login ЛОГИН --password-file ФАЙЛ --accept-license`. Ежедневная копия делается сама и по умолчанию хранится 14 штук (`YASNOST_BACKUP_KEEP`). Вручную: `sudo yasnostctl backup`. Удаление без `--purge` оставляет данные.
 
 ## Первый вход
 
