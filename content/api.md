@@ -33,11 +33,14 @@ curl -b jar http://сервер:8080/api/version
 | Компьютеры | `GET /api/devices`, `PATCH /api/devices/{id}`, `POST /api/devices/{id}/revoke`, `/jobs`, `/update` | `agents.manage` |
 | Настройки учёта | `/api/policies`, черновики, `publish`, `rollback`, `GET /api/policy-file` | `policies.*` |
 | Правила разбора | `/api/rules`, `/api/rules/overrides`, `POST /api/rules/preview` | `rules.manage` |
+| Каталог программ | `GET /api/rules/catalog` (параметры `days` от 1 до 365, `category`, `q`), `POST /api/rules/catalog` (`exes` — от 1 до 500 имён файлов и `category`) | `rules.manage` |
 | Запросы | `/api/acknowledgements`, `/api/subject-requests` | `acks.manage`, `requests.manage` |
 | Журнал | `GET /api/audit`, `GET /api/audit/verify` | `audit.view` |
 | Интеграции | `/api/integrations` (ad, siem, mail, webhook, sso), `/api/settings/retention` | `integrations.manage`, `retention.manage` |
 | Установка | `GET /api/install/preflight`, `POST /api/install/client`, `GET /api/downloads` | `install.manage` |
 | Бренд | `/api/branding`, `PUT /api/auth/prefs` | `org.manage` |
+
+Каталог программ отвечает списком: по каждой программе `exe`, `path`, `signer`, `app`, `category`, `ruleId` (если есть правило), `computers`, `firstSeen` и `lastSeen`; сначала те, что стоят на большем числе компьютеров, затем по имени. `category` принимает `work`, `neutral`, `offtask` или `unlabeled`. `POST` возвращает обновлённые строки.
 
 В названиях маршрутов осталось слово «cameras»: раздел «Экраны» раньше назывался «Камеры». Звук и видео с камеры система не собирает.
 

@@ -27,7 +27,7 @@ description: Как поставить клиент на компьютеры с
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-welcome-dark.webp" type="image/webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-client-welcome-dark.png">
   <source srcset="assets/img/installer-client-welcome-light.webp" type="image/webp">
-  <img src="assets/img/installer-client-welcome-light.png" alt="Установщик клиента «Ясность», шаг «Начало»: название организации и список того, что записывается" width="800" height="640" loading="lazy">
+  <img src="assets/img/installer-client-welcome-light.png" alt="Установщик клиента «Ясность», шаг «Начало»: «Установка на этот компьютер», название организации и плашка о запуске от имени администратора" width="1600" height="1280" loading="lazy">
 </picture>
 <figcaption>Шаг «Начало»: что будет записываться на этом компьютере.</figcaption>
 </figure>

@@ -58,7 +58,7 @@ sudo ./yasnost-server-1.0.0-linux-amd64/install.sh
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-owner-dark.webp" type="image/webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/installer-server-owner-dark.png">
   <source srcset="assets/img/installer-server-owner-light.webp" type="image/webp">
-  <img src="assets/img/installer-server-owner-light.png" alt="Установщик сервера «Ясность», шаг «Владелец»: поля «Логин», «Имя», «Пароль» и «Пароль ещё раз»" width="1600" height="1280" loading="lazy">
+  <img src="assets/img/installer-server-owner-light.png" alt="Установщик сервера «Ясность», шаг «Владелец»: поля «Логин», «Имя», «Пароль» и «Повторите пароль»" width="1600" height="1280" loading="lazy">
 </picture>
 <figcaption>Шаг «Владелец»: логин и пароль для первого входа в панель.</figcaption>
 </figure>
