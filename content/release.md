@@ -4,19 +4,21 @@ nav: Версия 1.0.0
 description: Что входит в релиз 1.0.0, чем он отличается от предыдущих сборок и как проверить файлы.
 ---
 
-<!-- TODO: дата выпуска 1.0.0 — поставить, когда релиз будет опубликован -->
+Версия 1.0.0 от 14 декабря 2026 года.
 
 ## Что входит
 
+Файлы лежат в [релизе v1.0.0](https://github.com/Nyrokume/yasnost/releases/tag/v1.0.0), доступ по приглашению.
+
 | Файл | Для чего |
 |---|---|
-| `yasnost-server-1.0.0-linux-amd64.tar.gz` | сервер для Linux: установщик, встроенная PostgreSQL 17, консоль, пакеты клиента |
-| `yasnost-server_1.0.0_amd64.deb` | тот же сервер пакетом для Debian и Ubuntu |
-| `yasnost-server-1.0.0-setup.exe` | сервер для Windows |
-| `yasnost-client-1.0.0-setup.exe` | клиент для Windows: окно с соглашением, тихий режим. Установщик, привязанный к отделу, собирается в панели: файл `yasnost-<отдел>-<версия>-setup.exe`. Без привязки к серверу «Ясности» установщик отказывается ставить программу |
-| `yasnost-agent-1.0.0-x64.msi` | клиент для Windows для массовой раскатки |
-| `yasnost-agent_1.0.0_amd64.deb`, `yasnost-agent-1.0.0-1.x86_64.rpm` | клиент для Linux |
-| `SHA256SUMS` | контрольные суммы всех файлов |
+| [`yasnost-server-1.0.0-linux-amd64.tar.gz`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-server-1.0.0-linux-amd64.tar.gz) | сервер для Linux: установщик, встроенная PostgreSQL 17, консоль, пакеты клиента |
+| [`yasnost-server_1.0.0_amd64.deb`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-server_1.0.0_amd64.deb) | тот же сервер пакетом для Debian и Ubuntu |
+| [`yasnost-server-1.0.0-setup.exe`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-server-1.0.0-setup.exe) | сервер для Windows |
+| [`yasnost-client-1.0.0-setup.exe`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-client-1.0.0-setup.exe) | клиент для Windows: окно с соглашением, тихий режим. Установщик, привязанный к отделу, собирается в панели: файл `yasnost-<отдел>-<версия>-setup.exe`. Без привязки к серверу «Ясности» установщик отказывается ставить программу |
+| [`yasnost-agent-1.0.0-x64.msi`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-agent-1.0.0-x64.msi) | клиент для Windows для массовой раскатки |
+| [`yasnost-agent_1.0.0_amd64.deb`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-agent_1.0.0_amd64.deb), [`yasnost-agent-1.0.0-1.x86_64.rpm`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/yasnost-agent-1.0.0-1.x86_64.rpm) | клиент для Linux |
+| [`SHA256SUMS`](https://github.com/Nyrokume/yasnost/releases/download/v1.0.0/SHA256SUMS) | контрольные суммы всех файлов |
 
 Как установить, на страницах [«Установка сервера»](install.html) и [«Установка на компьютеры»](install-client.html).
 
@@ -36,6 +38,7 @@ description: Что входит в релиз 1.0.0, чем он отличае
 - Если в полях «Хранить без связи, МБ» и «Интервал связи с сервером, с» указать 0, действует значение по умолчанию: 1 024 МБ и 60 с. Ошибка у поля называет допустимый диапазон.
 - Имя скачиваемого установщика клиента с кириллицей в названии отдела не искажается.
 - Правила логина владельца и минимальной длины пароля одинаковы в консоли, установщике и `yasnostctl`.
+- У клиента, сервера, установщиков и панели новые значки: у файлов, в области уведомлений и на вкладке браузера.
 - Нумерация версий начата заново с 1.0.0.
 
 ## Что нужно знать при установке
