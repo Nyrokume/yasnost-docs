@@ -101,12 +101,20 @@ def strip_tags(s):
 def href_of(s):
     return "./" if s == "index" else f"{s}.html"
 
-def footer_cols(pages):
-    cols = []
-    for g, slugs in NAV:
-        links = "".join(f'<a href="{href_of(s)}">{pages[s]["meta"].get("nav", pages[s]["meta"]["title"])}</a>' for s in slugs)
-        cols.append(f'<div class="foot-col"><p class="foot-ct">{g}</p>{links}</div>')
-    return "".join(cols)
+# Ссылки подвала берутся из того же NAV, что и боковое меню: группа ведёт на первую страницу, страница — на себя.
+FOOT_LINKS = [("group", "Установка"), ("page", "faq"), ("group", "Версии и изменения")]
+
+def footer_links(pages):
+    out = []
+    for kind, key in FOOT_LINKS:
+        if kind == "group":
+            slug = next(sl[0] for g, sl in NAV if g == key)
+            label = key
+        else:
+            slug = key
+            label = pages[slug]["meta"].get("nav", pages[slug]["meta"]["title"])
+        out.append(f'<a href="{href_of(slug)}">{label}</a>')
+    return "".join(out)
 
 REDIRECT_TPL = """<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>Страница переехала · Ясность</title>
@@ -249,7 +257,7 @@ def build():
                     .replace("{{toc}}", toc)
                     .replace("{{pager}}", pager)
                     .replace("{{slug}}", slug)
-                    .replace("{{footer_cols}}", footer_cols(pages))
+                    .replace("{{footer_links}}", footer_links(pages))
                     .replace("{{repo}}", REPO)
                     .replace("{{content}}", out))
         if slug == "index":
