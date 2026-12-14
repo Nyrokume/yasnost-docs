@@ -40,18 +40,14 @@ description: Как поставить клиент на компьютеры с
 <figcaption>Шаг «Установка»: три этапа установки и общий прогресс.</figcaption>
 </figure>
 
-Под кнопкой «Скачать» консоль предупреждает:
-
-> Windows может предупредить, что издатель неизвестен: установщик пока без цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае».
-
-Когда у установщика появится цифровая подпись, подсказку уберут.
+Установщики Windows пока не подписаны сертификатом доверенного издателя, поэтому Windows может показать предупреждение «Неизвестный издатель». Нажмите «Подробнее», затем «Выполнить в любом случае».
 
 <figure class="shot">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/console-install-dark.webp" type="image/webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/img/console-install-dark.png">
   <source srcset="assets/img/console-install-light.webp" type="image/webp">
-  <img src="assets/img/console-install-light.png" alt="Консоль «Ясность», «Установка», вкладка «Установщик»: выбор отдела, кнопка «Скачать» и подсказка о неподписанном установщике" width="1440" height="900" loading="lazy">
+  <img src="assets/img/console-install-light.png" alt="Консоль «Ясность», «Установка»: выбор отдела и кнопка «Скачать», ниже «Политика по умолчанию» и «Пакеты»" width="1440" height="900" loading="lazy">
 </picture>
 <figcaption>Установка: установщик для компьютера выбранного отдела.</figcaption>
 </figure>
@@ -62,7 +58,7 @@ description: Как поставить клиент на компьютеры с
 yasnost-Бухгалтерия-1.0.0-setup.exe /quiet /ACCEPT_EULA=1
 ```
 
-Голый MSI без привязки тоже можно, но тогда нужны `SERVER`, `TOKEN` и `CA_SHA256` (их задаёт автоматизация при выпуске кода через API):
+Голый MSI без привязки тоже можно, но тогда нужны `SERVER`, `TOKEN` и `CA_SHA256` (их выдаёт администратор через API):
 
 ```powershell
 msiexec /i yasnost-agent-1.0.0-x64.msi /qn ACCEPT_EULA=1 SERVER=https://сервер:8443 TOKEN=… CA_SHA256=…
