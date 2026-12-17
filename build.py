@@ -101,20 +101,57 @@ def strip_tags(s):
 def href_of(s):
     return "./" if s == "index" else f"{s}.html"
 
-# Ссылки подвала берутся из того же NAV, что и боковое меню: группа ведёт на первую страницу, страница — на себя.
-FOOT_LINKS = [("group", "Установка"), ("page", "faq"), ("group", "Версии и изменения")]
+# Подвал один на все страницы: колонки разделов строятся из того же NAV, что и боковое меню.
+LANDING = "https://nyrokume.github.io/yasnost-landing/"
+# Разделы «Версии и изменения» и «Вопросы» стоят в колонке «Справка», поэтому в колонках разделов их нет.
+FOOT_OTHER_GROUPS = {"Версии и изменения", "Вопросы"}
+FOOT_COLS = [
+    ["Обзор", "Установка"],
+    ["Работа в консоли"],
+    ["Клиент на компьютере", "Приватность и закон", "Безопасность", "Устройство системы", "API"],
+]
+FOOT_PHRASE = "Открытый учёт рабочего времени. Сервер, база и снимки остаются в контуре вашей компании."
+FOOT_LEGAL = "Правовые пояснения на странице не являются юридической консультацией."
 
-def footer_links(pages):
-    out = []
-    for kind, key in FOOT_LINKS:
-        if kind == "group":
-            slug = next(sl[0] for g, sl in NAV if g == key)
-            label = key
-        else:
-            slug = key
-            label = pages[slug]["meta"].get("nav", pages[slug]["meta"]["title"])
-        out.append(f'<a href="{href_of(slug)}">{label}</a>')
-    return "".join(out)
+def footer_html(pages):
+    groups = dict(NAV)
+    placed = [g for col in FOOT_COLS for g in col]
+    assert sorted(placed + list(FOOT_OTHER_GROUPS)) == sorted(groups), "подвал: разделы NAV и колонки разошлись"
+    def label(s):
+        return html.escape(pages[s]["meta"].get("nav", pages[s]["meta"]["title"]))
+    cols = []
+    for col in FOOT_COLS:
+        parts = ['<div class="foot-col">']
+        for g in col:
+            parts.append(f'<div class="foot-g"><p class="foot-ct">{html.escape(g)}</p><ul>')
+            for s in groups[g]:
+                # единственная страница с тем же названием, что и раздел (API): ссылка — сам заголовок, без повтора
+                if len(groups[g]) == 1 and label(s) == html.escape(g):
+                    parts[-1] = f'<div class="foot-g"><p class="foot-ct"><a href="{href_of(s)}">{label(s)}</a></p><ul>'
+                    continue
+                parts.append(f'<li><a href="{href_of(s)}">{label(s)}</a></li>')
+            parts.append("</ul></div>")
+        parts.append("</div>")
+        cols.append("".join(parts))
+    other = [
+        (LANDING, "О продукте", False),
+        (href_of(groups["Версии и изменения"][0]), "Версии и изменения", False),
+        (href_of("faq"), label("faq"), False),
+        (LANDING + "license.html", "Лицензионное соглашение", False),
+        (f"https://github.com/{REPO}", "Исходники документации", True),
+    ]
+    items = "".join(
+        f'<li><a href="{h}"' + (' target="_blank" rel="noopener"' if ext else "") + f'>{t}</a></li>'
+        for h, t, ext in other)
+    cols.append(f'<div class="foot-col"><div class="foot-g"><p class="foot-ct">Справка</p><ul>{items}</ul></div></div>')
+    return (
+        '<footer class="foot"><div class="foot-in"><div class="foot-grid">'
+        '<div class="foot-brand"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="28" height="28">'
+        f'<span class="brand-n">Ясность</span></a><p class="foot-note">{FOOT_PHRASE}</p></div>'
+        '<nav class="foot-cols" aria-label="Разделы документации">' + "".join(cols) + "</nav>"
+        '</div><div class="foot-bottom"><p>© 2026 Nyrokume Studio</p>'
+        f'<p>{FOOT_LEGAL}</p></div></div></footer>'
+    )
 
 REDIRECT_TPL = """<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>Страница переехала · Ясность</title>
@@ -257,7 +294,7 @@ def build():
                     .replace("{{toc}}", toc)
                     .replace("{{pager}}", pager)
                     .replace("{{slug}}", slug)
-                    .replace("{{footer_links}}", footer_links(pages))
+                    .replace("{{footer}}", footer_html(pages))
                     .replace("{{repo}}", REPO)
                     .replace("{{content}}", out))
         if slug == "index":
@@ -283,7 +320,8 @@ def build():
 
     (OUT / "assets" / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     for sp in ["404.html", "error.html"]:
-        (OUT / sp).write_text((ROOT / "templates" / sp).read_text(encoding="utf-8").replace("{{base}}", os.environ.get("YASNOST_BASE", "/")), encoding="utf-8")
+        (OUT / sp).write_text((ROOT / "templates" / sp).read_text(encoding="utf-8").replace("{{base}}", os.environ.get("YASNOST_BASE", "/"))
+                              .replace("{{footer}}", footer_html(pages)), encoding="utf-8")
     for page in OUT.glob("*.html"):
         page.write_text(page.read_text(encoding="utf-8").replace("{{favv}}", FAVICON_V), encoding="utf-8")
     for old, new in REDIRECTS.items():
