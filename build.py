@@ -208,7 +208,58 @@ def check_site(order):
         for x in sorted(set(bad)): print("  ", x)
         raise SystemExit(1)
 
+# Слово «агент» в тексте страниц запрещено: программу на компьютере сотрудника называем «клиент».
+# Проверяются content/*.md (включая подписи схем mermaid и alt картинок), заголовки меню и шаблоны.
+# Код в блоках ``` и во встроенных `...` не проверяется: там технические имена вроде yasnost-agent.
+AGENT_RE = re.compile(r"\bагент\w*", re.IGNORECASE)
+
+def _blank_inline_code(line):
+    return re.sub(r"(`+)(.+?)\1", lambda m: " " * len(m.group(0)), line)
+
+def check_agent_word():
+    found = []
+    def scan(path, lines, skip_code_fences):
+        fence = None  # None — вне блока, иначе язык открывающего блока
+        for no, line in enumerate(lines, 1):
+            text = line
+            if skip_code_fences:
+                m = re.match(r"^\s*(`{3,}|~{3,})\s*([\w+-]*)", line)
+                if fence is None and m:
+                    fence = m.group(2).lower() or "text"
+                    if fence != "mermaid":
+                        continue
+                    text = line[m.end():]  # подпись схемы видна читателю
+                elif fence is not None:
+                    if m and m.group(1):
+                        fence = None
+                        continue
+                    if fence != "mermaid":
+                        continue
+                text = _blank_inline_code(text)
+            for mm in AGENT_RE.finditer(text):
+                found.append(f"{path}:{no}: «{mm.group(0)}» — программу на компьютере сотрудника называем «клиент»")
+    for md in sorted(SRC.glob("*.md")):
+        scan(f"content/{md.name}", md.read_text(encoding="utf-8").splitlines(), True)
+    for tpl in sorted((ROOT / "templates").glob("*.html")):
+        lines = [re.sub(r"<(code|pre)\b.*?</\1>", lambda m: " " * len(m.group(0)), l) for l in tpl.read_text(encoding="utf-8").splitlines()]
+        scan(f"templates/{tpl.name}", lines, False)
+    bl = (ROOT / "build.py").read_text(encoding="utf-8").splitlines()
+    try:
+        start = bl.index("NAV = [")
+        end = next(i for i in range(start, len(bl)) if bl[i] == "]")
+        for i in range(start, end + 1):
+            for mm in AGENT_RE.finditer(bl[i]):
+                found.append(f"build.py:{i+1}: «{mm.group(0)}» — программу на компьютере сотрудника называем «клиент»")
+    except (ValueError, StopIteration):
+        pass
+    if found:
+        print("СЛОВО «АГЕНТ» В ТЕКСТЕ ДОКУМЕНТАЦИИ:")
+        for x in found:
+            print("  ", x)
+        raise SystemExit(1)
+
 def build():
+    check_agent_word()
     pages, order = {}, [s for _, slugs in NAV for s in slugs]
     for slug in order:
         meta, body = parse(SRC / f"{slug}.md")
