@@ -208,19 +208,29 @@ def check_site(order):
         for x in sorted(set(bad)): print("  ", x)
         raise SystemExit(1)
 
-# Слово «агент» в тексте страниц запрещено: программу на компьютере сотрудника называем «клиент».
+# Запрещённые слова в тексте страниц: «агент» (программу на компьютере сотрудника называем «клиент»)
+# и «сессия» в значении отрезка времени («сессии» → «отрезки»).
 # Проверяются content/*.md (включая подписи схем mermaid и alt картинок), заголовки меню и шаблоны.
 # Код в блоках ``` и во встроенных `...` не проверяется: там технические имена вроде yasnost-agent.
-AGENT_RE = re.compile(r"\bагент\w*", re.IGNORECASE)
+# Проверка «сессии» пока не включена (SESSION_CHECK_ENABLED = False): в тексте ещё есть места,
+# для которых Frirz не дал замен. Когда их поправят, поставьте True.
+SESSION_CHECK_ENABLED = False
+WORD_CHECKS = [
+    ("агент", re.compile(r"\bагент\w*", re.IGNORECASE), "программу на компьютере сотрудника называем «клиент»"),
+]
+if SESSION_CHECK_ENABLED:
+    WORD_CHECKS.append(("сессия", re.compile(r"\bсесси\w*", re.IGNORECASE), "отрезки времени называем «отрезками»"))
+# Исключение только для одной строки одного файла: вход в консоль — это действительно сессия.
+WORD_EXCEPTIONS = {("сессия", "content/security.md"): "Сессия живёт в cookie `ys_session`"}
 
 def _blank_inline_code(line):
     return re.sub(r"(`+)(.+?)\1", lambda m: " " * len(m.group(0)), line)
 
 def check_agent_word():
-    found = []
-    def scan(path, lines, skip_code_fences):
+    found = {name: [] for name, _, _ in WORD_CHECKS}
+    def scan(path, lines, raw_lines, skip_code_fences):
         fence = None  # None — вне блока, иначе язык открывающего блока
-        for no, line in enumerate(lines, 1):
+        for no, (line, raw) in enumerate(zip(lines, raw_lines), 1):
             text = line
             if skip_code_fences:
                 m = re.match(r"^\s*(`{3,}|~{3,})\s*([\w+-]*)", line)
@@ -236,26 +246,37 @@ def check_agent_word():
                     if fence != "mermaid":
                         continue
                 text = _blank_inline_code(text)
-            for mm in AGENT_RE.finditer(text):
-                found.append(f"{path}:{no}: «{mm.group(0)}» — программу на компьютере сотрудника называем «клиент»")
+            for name, rx, hint in WORD_CHECKS:
+                exc = WORD_EXCEPTIONS.get((name, path))
+                if exc and exc in raw:
+                    continue
+                for mm in rx.finditer(text):
+                    found[name].append(f"{path}:{no}: «{mm.group(0)}» — {hint}")
     for md in sorted(SRC.glob("*.md")):
-        scan(f"content/{md.name}", md.read_text(encoding="utf-8").splitlines(), True)
+        raw = md.read_text(encoding="utf-8").splitlines()
+        scan(f"content/{md.name}", raw, raw, True)
     for tpl in sorted((ROOT / "templates").glob("*.html")):
-        lines = [re.sub(r"<(code|pre)\b.*?</\1>", lambda m: " " * len(m.group(0)), l) for l in tpl.read_text(encoding="utf-8").splitlines()]
-        scan(f"templates/{tpl.name}", lines, False)
+        raw = tpl.read_text(encoding="utf-8").splitlines()
+        lines = [re.sub(r"<(code|pre)\b.*?</\1>", lambda m: " " * len(m.group(0)), l) for l in raw]
+        scan(f"templates/{tpl.name}", lines, raw, False)
     bl = (ROOT / "build.py").read_text(encoding="utf-8").splitlines()
     try:
         start = bl.index("NAV = [")
         end = next(i for i in range(start, len(bl)) if bl[i] == "]")
         for i in range(start, end + 1):
-            for mm in AGENT_RE.finditer(bl[i]):
-                found.append(f"build.py:{i+1}: «{mm.group(0)}» — программу на компьютере сотрудника называем «клиент»")
+            for name, rx, hint in WORD_CHECKS:
+                for mm in rx.finditer(bl[i]):
+                    found[name].append(f"build.py:{i+1}: «{mm.group(0)}» — {hint}")
     except (ValueError, StopIteration):
         pass
-    if found:
-        print("СЛОВО «АГЕНТ» В ТЕКСТЕ ДОКУМЕНТАЦИИ:")
-        for x in found:
-            print("  ", x)
+    bad = False
+    for name, items in found.items():
+        if items:
+            bad = True
+            print(f"ЗАПРЕЩЁННОЕ СЛОВО «{name.upper()}» В ТЕКСТЕ ДОКУМЕНТАЦИИ:")
+            for x in items:
+                print("  ", x)
+    if bad:
         raise SystemExit(1)
 
 def build():
