@@ -73,7 +73,7 @@ sudo dpkg -i yasnost-agent_1.0.0_amd64.deb
 sudo yasnost-agent enroll --server https://сервер:8443 --token … --ca-sha256 …
 ```
 
-Для `.rpm` вместо `dpkg` — `rpm -i`. Те же параметры можно передать при установке пакета переменными `YASNOST_SERVER`, `YASNOST_TOKEN`, `YASNOST_CA_SHA256`. Сбор работает под X11; под Wayland он не поддержан: `yasnost-agent doctor` предупреждает, сбора нет.
+Для `.rpm` вместо `dpkg` — `rpm -i`. Те же параметры можно передать при установке пакета переменными `YASNOST_SERVER`, `YASNOST_TOKEN`, `YASNOST_CA_SHA256`. Сбор работает с X11; под Wayland он не поддержан: `yasnost-agent doctor` предупреждает, сбора нет.
 
 ## Что произойдёт после установки
 
