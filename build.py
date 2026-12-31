@@ -110,6 +110,13 @@ FOOT_COLS = [
     ["Работа в консоли"],
     ["Клиент на компьютере", "Приватность и закон", "Безопасность", "Устройство системы", "API"],
 ]
+# Тот же список, что PAGES в yasnost-landing: src/lib/links.ts.
+LANDING_PAGES = [
+    ("features.html", "Возможности"),
+    ("security.html", "Безопасность и данные"),
+    ("install.html", "Установка"),
+    ("faq.html", "Частые вопросы"),
+]
 FOOT_PHRASE = "Открытый учёт рабочего времени. Данные и снимки экрана хранятся на вашем сервере."
 FOOT_LEGAL = "Пояснения о законе не заменяют консультацию юриста"
 
@@ -135,6 +142,7 @@ def footer_html(pages):
         cols.append("".join(parts))
     other = [
         (LANDING, "О продукте", False),
+        *[(LANDING + page, html.escape(title), False) for page, title in LANDING_PAGES],
         (href_of(groups["Версии и изменения"][0]), "Версии и изменения", False),
         (href_of("faq"), label("faq"), False),
         (LANDING + "license.html", "Лицензионное соглашение", False),
